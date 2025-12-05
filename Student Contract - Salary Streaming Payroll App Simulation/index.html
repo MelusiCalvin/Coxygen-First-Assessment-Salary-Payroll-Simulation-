@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Streaming Payments</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Streaming Payments</h1>
+    <nav>
+      <button id="btnSender" class="active">Sender Dashboard</button>
+      <button id="btnRecipient">Recipient Dashboard</button>
+      <button style="margin-left:16px;" id="login">Connect Wallet</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="senderView" class="view">
+      <div class="card">
+        <h2>Create Stream</h2>
+        <div class="form-row">
+          <label>Recipient Address</label>
+          <input id="recipientNameInput" placeholder="e.g. Addr..." />
+        </div>
+        <div class="form-row">
+          <label>Total Amount</label>
+          <input id="totalAmountInput" type="number" placeholder="1000" />
+        </div>
+        <div class="form-row">
+          <label>Start (local)</label>
+          <input id="startInput" type="datetime-local" />
+        </div>
+        <div class="form-row">
+          <label>End (local)</label>
+          <input id="endInput" type="datetime-local" />
+        </div>
+        <div class="form-row">
+          <button id="createBtn">Create Stream</button>
+          <button id="exportCsvBtn">Export Payslips (CSV)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Total Streams</h2>
+        <div class="stats-row">
+          <div>Total Deposited: <span id="totalDeposited">0</span></div>
+          <div>Total Claimed: <span id="totalClaimed">0</span></div>
+          <div>Active Streams: <span id="activeCount">0</span></div>
+        </div>
+        <table id="streamsTable">
+          <thead>
+            <tr><th>Recipient</th><th>Rate/sec</th><th>Accrued</th><th>Claimed</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="recipientView" class="view hidden">
+      <div class="card">
+        <h2>Enter Your Address Below To Lookup Your Aquired Amounts</h2>
+        <div class="form-row">
+          <label>Recipient Address</label>
+          <input id="recipientLookup" placeholder="Enter recipient address to view streams" />
+          <button id="lookupBtn">Connect</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recipient Streams</h2>
+        <table id="recipientTable">
+          <thead><tr><th>Sender</th><th>Accrued</th><th>Claimed</th><th>Start</th><th>End</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="form-row">
+          <div>Balance Available: <strong id="recipientBalance">0.00</strong></div>
+          <button id="claimAllBtn">Claim All</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
